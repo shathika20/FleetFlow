@@ -1,0 +1,28 @@
+{
+  "name": "fleetflow",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:web": "npm run dev --workspace @fleetflow/web",
+    "dev:api": "npm run dev --workspace @fleetflow/api",
+    "db:generate": "prisma generate --schema packages/database/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema packages/database/prisma/schema.prisma",
+    "db:deploy": "prisma migrate deploy --schema packages/database/prisma/schema.prisma",
+    "db:seed": "prisma db seed --schema packages/database/prisma/schema.prisma",
+    "db:studio": "prisma studio --schema packages/database/prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prisma": "^6.16.1"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
